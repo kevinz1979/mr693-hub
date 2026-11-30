@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-11-30T23:58:00+08:00",
+    "owner": "kevinz1979",
+    "repo": "mr693-hub"
+  },
+  "projects": [
+    {
+      "id": "postal-promotion",
+      "icon": "📮",
+      "name": "郵政升等與法規備考",
+      "category": "核心職涯",
+      "status": "進行中",
+      "progress": 45,
+      "summary": "郵政法規、郵政概要強化複習與 2029 晉升戰略路線圖推進。",
+      "metrics": [
+        { "label": "法規筆記庫", "value": "99 篇" },
+        { "label": "概要教材", "value": "7 份" },
+        { "label": "目標年份", "value": "2029" }
+      ],
+      "checklist": [
+        { "id": "pp-1", "text": "完成郵政法規高頻考點第一輪精讀", "done": true },
+        { "id": "pp-2", "text": "整理郵政概要重點速查卡與易混淆法條", "done": false },
+        { "id": "pp-3", "text": "每週固定複習內勤作業 SOP 與 PDCA 檢核", "done": false }
+      ],
+      "notes": "可隨時於手機端勾選今日讀書進度或記錄易錯法條。"
+    },
+    {
+      "id": "finance-2026",
+      "icon": "🏠",
+      "name": "房產財務與 2026 計畫",
+      "category": "資產戰略",
+      "status": "進行中",
+      "progress": 60,
+      "summary": "員林置產與北屯資產評估、土地銀行房貸額度確認、2026 年度預算與週複盤。",
+      "metrics": [
+        { "id": "ff-1", "label": "年度預算規劃", "value": "已建檔" },
+        { "id": "ff-2", "label": "週複盤文件", "value": "13 份" },
+        { "label": "風險防護", "value": "雙軌評估" }
+      ],
+      "checklist": [
+        { "id": "ff-1", "text": "確認房貸準備匯款與各期現金流安全水位", "done": false },
+        { "id": "ff-2", "text": "追蹤土地銀行房貸專員確認額度與利率", "done": false },
+        { "id": "ff-3", "text": "完成本月 2026Plan 收支與戰略複盤", "done": true }
+      ],
+      "notes": "重大財務決策需維持第一性原理與安全邊際檢核。"
+    },
+    {
+      "id": "family-sign",
+      "icon": "👨‍👩‍👦",
+      "name": "家庭親職與手語教學",
+      "category": "家庭與公共服務",
+      "status": "常駐推進",
+      "progress": 55,
+      "summary": "浩浩學習與自然科共學規劃、嘉大與永靖高工手語社團教案整備。",
+      "metrics": [
+        { "label": "家庭親職檔案", "value": "153 份" },
+        { "label": "手語教案庫", "value": "73 份" },
+        { "label": "教學據點", "value": "嘉大 / 永靖" }
+      ],
+      "checklist": [
+        { "id": "fs-1", "text": "陪伴浩浩完成自然科實驗材料準備與共學", "done": false },
+        { "id": "fs-2", "text": "更新本學期手語教學課程進度與教材", "done": true },
+        { "id": "fs-3", "text": "規劃下階段親子旅遊與學習里程碑", "done": false }
+      ],
+      "notes": "平時接送或空檔可用手機記錄臨時教案靈感或孩子學習需求。"
+    },
+    {
+      "id": "ai-training",
+      "icon": "🤖",
+      "name": "AI 證照與培訓方案",
+      "category": "專業成長",
+      "status": "衝刺複習",
+      "progress": 70,
+      "summary": "iPAS AI 應用規劃師（初/中級）核心考點與勞動部 45 歲以上培訓方案。",
+      "metrics": [
+        { "label": "AI 備考資料", "value": "164 份" },
+        { "label": "培訓方案文件", "value": "7 份" },
+        { "label": "重點題型", "value": "混淆矩陣 / RAG" }
+      ],
+      "checklist": [
+        { "id": "ai-1", "text": "熟練混淆矩陣 Precision / Recall / F1 計算與應用", "done": false },
+        { "id": "ai-2", "text": "複習 RAG 與 Fine-Tuning 適用場景比較", "done": true },
+        { "id": "ai-3", "text": "追蹤勞動部 45 歲以上人員培訓課程報名與時程", "done": false }
+      ],
+      "notes": "原 ipas-ai-study 舊站資料已備份於本機，後續精華題庫可整合至此分頁。"
+    },
+    {
+      "id": "system-ops",
+      "icon": "⚙️",
+      "name": "系統維運與跨地同步",
+      "category": "系統工程",
+      "status": "重構中",
+      "progress": 50,
+      "summary": "家裡與嘉義租屋處雙地 Git 推拉同步、MR693 知識庫清理與自動化流程。",
+      "metrics": [
+        { "label": "中樞架構", "value": "mr693-hub" },
+        { "label": "同步方式", "value": "Git + PWA" },
+        { "label": "舊站備份", "value": "已完成" }
+      ],
+      "checklist": [
+        { "id": "so-1", "text": "完成舊版三個 GitHub 網站本機備份與遠端封存", "done": false },
+        { "id": "so-2", "text": "於嘉義租屋處電腦執行 git clone 建立雙地推拉環境", "done": false },
+        { "id": "so-3", "text": "於手機/平板設定 GitHub PAT Token 並加入主畫面", "done": false }
+      ],
+      "notes": "電腦端使用 1_拉取最新進度_pull.bat 與 2_推送發布上線_push.bat 保持同步。"
+    }
+  ],
+  "quickCommands": [
+    {
+      "id": "cmd-1",
+      "text": "建立全新 mr693-hub 整合式儀控中樞並完成雙地同步測試",
+      "createdAt": "2026-11-30",
+      "done": false
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>MR693 戰略儀控中樞</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部導航列 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧭</span>
+        <div>
+          <h1>MR693 戰略儀控中樞</h1>
+          <p class="subtitle" id="syncStatusText">載入中...</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="btnRefresh" title="重新同步最新資料">
+          🔄 <span class="hide-sm">重新整理</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btnTheme" title="切換深淺主題">
+          🌓
+        </button>
+        <button type="button" class="btn btn-primary" id="btnAuth">
+          🔑 <span id="authBtnLabel">連線設定</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主頁籤切換列 -->
+    <nav class="main-tabs" aria-label="主要功能頁籤">
+      <button type="button" class="tab-btn active" data-tab="overview">📊 全域總覽</button>
+      <button type="button" class="tab-btn" data-tab="projects">🗂️ 專案儀控表</button>
+      <button type="button" class="tab-btn" data-tab="kanban">📋 任務看板 (Issues)</button>
+      <button type="button" class="tab-btn" data-tab="commands">⚡ 隨身指令台</button>
+    </nav>
+
+    <!-- 內容區 -->
+    <main class="main-content">
+      <!-- 1. 全域總覽 -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="kpi-grid" id="overviewKpis"></div>
+
+        <div class="section-header">
+          <h2>🎯 各專案儀控進度總覽</h2>
+          <button type="button" class="btn btn-sm btn-secondary" id="btnQuickNewProject">➕ 新增專案儀控表</button>
+        </div>
+        <div class="project-summary-grid" id="overviewProjects"></div>
+
+        <div class="section-header">
+          <h2>🔥 進行中優先任務</h2>
+          <button type="button" class="btn btn-sm btn-secondary" id="btnQuickNewIssue">➕ 新增任務</button>
+        </div>
+        <div class="card-list" id="overviewPriorityTasks"></div>
+      </section>
+
+      <!-- 2. 專案儀控表（多頁籤子切換） -->
+      <section id="tab-projects" class="tab-panel">
+        <div class="subtab-bar">
+          <div class="subtab-scroll" id="projectSubtabs"></div>
+          <button type="button" class="btn btn-sm btn-primary" id="btnAddProjectTab">➕ 新專案</button>
+        </div>
+        <div id="projectDetailContainer" class="project-detail"></div>
+      </section>
+
+      <!-- 3. 任務看板 (GitHub Issues) -->
+      <section id="tab-kanban" class="tab-panel">
+        <div class="toolbar">
+          <input type="search" id="kanbanSearch" class="input" placeholder="🔍 搜尋任務標題、標籤或內容..." />
+          <select id="kanbanTagFilter" class="input select-sm">
+            <option value="">全部領域標籤</option>
+            <option value="郵政升等">📮 郵政升等</option>
+            <option value="房產財務">🏠 房產財務</option>
+            <option value="家庭教育">👨‍👩‍👦 家庭教育</option>
+            <option value="AI證照">🤖 AI證照</option>
+            <option value="手語教學">🤟 手語教學</option>
+            <option value="系統工程">⚙️ 系統工程</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btnNewIssue">➕ 新增任務</button>
+        </div>
+
+        <div class="kanban-board" id="kanbanBoard"></div>
+      </section>
+
+      <!-- 4. 隨身指令台（手機快速備忘與指令） -->
+      <section id="tab-commands" class="tab-panel">
+        <div class="panel-card">
+          <h2>⚡ 隨身指令與靈感速記</h2>
+          <p class="muted">在外用手機或平板隨時記錄待辦、決策或給電腦端執行的指令，儲存後電腦端一鍵 Pull 即可接手。</p>
+          <form id="commandForm" class="inline-form">
+            <input type="text" id="commandInput" class="input" placeholder="輸入指令或待辦備忘（例如：整理郵政法規第12條重點）..." required />
+            <button type="submit" class="btn btn-primary">寫入雲端</button>
+          </form>
+          <ul class="checklist" id="commandList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: GitHub PAT 連線設定 -->
+  <dialog id="authDialog" class="modal">
+    <form method="dialog" class="modal-card" id="authForm">
+      <div class="modal-header">
+        <h3>🔑 GitHub 跨裝置互動連線</h3>
+        <button type="button" class="btn-close" data-close="authDialog" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">
+          輸入您的 GitHub Personal Access Token（需勾選 <code>repo</code> 權限），即可在手機、平板與任何瀏覽器直接修改儀控表與任務。Token 僅儲存在本機瀏覽器 <code>localStorage</code>，不會上傳至伺服器。
+        </p>
+        <label class="field">
+          <span>倉庫擁有者 (Owner)</span>
+          <input type="text" id="cfgOwner" class="input" value="kevinz1979" required />
+        </label>
+        <label class="field">
+          <span>倉庫名稱 (Repo)</span>
+          <input type="text" id="cfgRepo" class="input" value="mr693-hub" required />
+        </label>
+        <label class="field">
+          <span>GitHub PAT Token</span>
+          <input type="password" id="cfgToken" class="input" placeholder="ghp_xxxxxxxxxxxx 或 github_pat_xxxx" autocomplete="off" />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger-outline" id="btnClearToken">清除 Token</button>
+        <button type="submit" class="btn btn-primary">儲存並連線</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: 新增任務 (GitHub Issue) -->
+  <dialog id="issueDialog" class="modal">
+    <form method="dialog" class="modal-card" id="issueForm">
+      <div class="modal-header">
+        <h3>➕ 新增任務卡片</h3>
+        <button type="button" class="btn-close" data-close="issueDialog" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>領域分類</span>
+          <select id="issueArea" class="input">
+            <option value="郵政升等">📮 郵政升等</option>
+            <option value="房產財務">🏠 房產財務</option>
+            <option value="家庭教育">👨‍👩‍👦 家庭教育</option>
+            <option value="AI證照">🤖 AI證照</option>
+            <option value="手語教學">🤟 手語教學</option>
+            <option value="系統工程">⚙️ 系統工程</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>優先級</span>
+          <select id="issuePriority" class="input">
+            <option value="P1">🔥 P1（緊急重要）</option>
+            <option value="P2" selected>🔵 P2（正常推進）</option>
+            <option value="P3">⚪ P3（長期備忘）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>任務標題</span>
+          <input type="text" id="issueTitle" class="input" placeholder="簡短明確的任務標題" required />
+        </label>
+        <label class="field">
+          <span>詳細說明 / 行動清單</span>
+          <textarea id="issueBody" class="input textarea" rows="4" placeholder="- [ ] 第一步行動..."></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close="issueDialog">取消</button>
+        <button type="submit" class="btn btn-primary">建立任務</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: 新增專案儀控表 -->
+  <dialog id="projectDialog" class="modal">
+    <form method="dialog" class="modal-card" id="projectForm">
+      <div class="modal-header">
+        <h3>➕ 新增專案儀控表</h3>
+        <button type="button" class="btn-close" data-close="projectDialog" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>圖示 Emoji</span>
+          <input type="text" id="projIcon" class="input" value="📌" maxlength="4" required />
+        </label>
+        <label class="field">
+          <span>專案名稱</span>
+          <input type="text" id="projName" class="input" placeholder="例如：2027 日本自由行規劃" required />
+        </label>
+        <label class="field">
+          <span>所屬分類</span>
+          <input type="text" id="projCategory" class="input" placeholder="例如：家庭生活 / 專業進修" required />
+        </label>
+        <label class="field">
+          <span>專案簡介</span>
+          <textarea id="projSummary" class="input textarea" rows="3" placeholder="簡述此專案的目標與里程碑..."></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close="projectDialog">取消</button>
+        <button type="submit" class="btn btn-primary">建立儀控表</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
